@@ -1,11 +1,11 @@
-# 🐍 Flask Web App — Docker + Jenkins CI/CD Pipeline
+ 🐍 Flask Web App — Docker + Jenkins CI/CD Pipeline
 
 > A Python Flask web application containerized with Docker and automated using Jenkins on AWS EC2  
 > **Cloud DevOps Project — Sureshkumar S**
 
 ---
 
-## 📌 What This Project Does
+ 📌 What This Project Does
 
 This project builds and automates a simple **Python Flask web app** using a full DevOps pipeline:
 
@@ -17,7 +17,7 @@ This project builds and automates a simple **Python Flask web app** using a full
 
 ---
 
-## 🏗️ Architecture
+ 🏗️ Architecture
 
 ```mermaid
 flowchart TD
@@ -46,7 +46,7 @@ flowchart TD
 
 ---
 
-## 📁 Project Structure
+ 📁 Project Structure
 
 ```
 DevOps-Projects/                 ← GitHub Repo Root
@@ -54,13 +54,9 @@ DevOps-Projects/                 ← GitHub Repo Root
 ├── test_app.py                   ← Pytest unit test for the app
 ├── Dockerfile                    ← Docker image build instructions (Red Hat UBI8)
 └── jenkins.sh                    ← Shell script to set up Jenkins + Docker on EC2
-```
-
-🔗 GitHub Repo: [github.com/skccna1998/DevOps-Projects](https://github.com/skccna1998/DevOps-Projects)
-
 ---
 
-## 🛠️ Tech Stack
+ 🛠️ Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -143,29 +139,28 @@ http://localhost:5000/contact
 
 ---
 
-## 🐳 Run With Docker
+ 🐳 Run With Docker
 
-### Step 1 — Build the Docker image
+ Step 1 — Build the Docker image
 
 ```bash
 docker build -t flask-devops-app .
 ```
 
-### Step 2 — Run the container
+ Step 2 — Run the container
 
 ```bash
 docker run -d -p 5000:5000 flask-devops-app
 ```
 
-### Step 3 — Open in browser
+ Step 3 — Open in browser
 
 ```
 http://localhost:5000/
 http://localhost:5000/info
 http://localhost:5000/contact
 ```
-
-### Useful Docker commands
+ Useful Docker commands
 
 ```bash
 # See running containers
@@ -183,7 +178,7 @@ docker rmi flask-devops-app
 
 ---
 
-## 🖥️ Dockerfile Explained
+ 🖥️ Dockerfile Explained
 
 ```dockerfile
 FROM redhat/ubi8          # Use Red Hat Universal Base Image 8
@@ -200,11 +195,11 @@ CMD ["python3", "/app.py"]   # Start the app when container runs
 
 ---
 
-## 🔧 Jenkins Setup — jenkins.sh
+ 🔧 Jenkins Setup — jenkins.sh
 
 The `jenkins.sh` script **fully automates** the Jenkins + Docker environment setup on an AWS EC2 instance (Amazon Linux / RHEL-based). Just run it once and everything is ready.
 
-### What the script installs:
+ What the script installs:
 
 | Tool | Why |
 |---|---|
@@ -215,15 +210,15 @@ The `jenkins.sh` script **fully automates** the Jenkins + Docker environment set
 | Python3-pip | To install Python packages |
 | Flask + Pytest | To run the app and tests |
 
-### How to use jenkins.sh on EC2
+ How to use jenkins.sh on EC2
 
-#### Step 1 — SSH into your EC2 instance
+ Step 1 — SSH into your EC2 instance
 
 ```bash
 ssh ec2-user@<your-ec2-public-ip>
 ```
 
-#### Step 2 — Download and run the script
+ Step 2 — Download and run the script
 
 ```bash
 # Option A — Clone the repo and run the script
@@ -235,7 +230,7 @@ sudo bash jenkins.sh
 
 > ⚠️ The script ends with a **reboot** — this is needed to apply the Docker group membership for the `jenkins` user. After reboot, Jenkins will be ready.
 
-#### Step 3 — Open port 8080 in AWS Security Group
+Step 3 — Open port 8080 in AWS Security Group
 
 1. Go to **EC2 Dashboard → Your Instance → Security Group**
 2. Click **Edit Inbound Rules → Add Rule**
@@ -244,7 +239,7 @@ sudo bash jenkins.sh
    - Source: `Anywhere`
 3. Click **Save Rules**
 
-#### Step 4 — Access Jenkins
+ Step 4 — Access Jenkins
 
 ```
 http://<your-ec2-public-ip>:8080
@@ -258,11 +253,11 @@ sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 
 ---
 
-## 🔧 Jenkins Job Configuration
+ 🔧 Jenkins Job Configuration
 
 Once Jenkins is running, create a job to automate: **test → build → run**.
 
-### Step 1 — Install Plugins
+ Step 1 — Install Plugins
 
 Go to **Manage Jenkins → Manage Plugins → Available** and install:
 
@@ -270,7 +265,7 @@ Go to **Manage Jenkins → Manage Plugins → Available** and install:
 - ✅ Docker Pipeline Plugin
 - ✅ ShiningPanda (for Python/Pytest support)
 
-### Step 2 — Create a Freestyle Job
+ Step 2 — Create a Freestyle Job
 
 - Click **New Item** → **Freestyle project** → Name: `FlaskApp-CICD`
 
@@ -281,7 +276,7 @@ Under **Source Code Management → Git**:
 https://github.com/skccna1998/DevOps-Projects.git
 ```
 
-### Step 4 — Add Build Steps
+ Step 4 — Add Build Steps
 
 Under **Build → Execute Shell**, add these commands in order:
 
@@ -301,7 +296,7 @@ docker rm flask-container || true
 docker run -d -p 5000:5000 --name flask-container flask-devops-app
 ```
 
-### Step 5 — Build Now
+ Step 5 — Build Now
 
 Click **Build Now** → check **Console Output** → you should see:
 
@@ -319,7 +314,7 @@ http://<ec2-public-ip>:5000/
 
 ---
 
-## 🧪 Unit Test Explained
+ 🧪 Unit Test Explained
 
 `test_app.py` tests the `/contact` route directly:
 
@@ -338,7 +333,7 @@ pytest test_app.py -v
 
 ---
 
-## 🐞 Troubleshooting
+🐞 Troubleshooting
 
 | Problem | Cause | Fix |
 |---|---|---|
@@ -350,7 +345,7 @@ pytest test_app.py -v
 
 ---
 
-## ✅ What We Built
+✅ What We Built
 
 | Feature | Done |
 |---|---|
@@ -362,8 +357,10 @@ pytest test_app.py -v
 
 ---
 
-## 👤 Author
+👤 Author
 
-**SURESHKUMAR S**  
-CloudOps Engineer | DevOps Enthusiast  
-🔗 [github.com/skccna1998](https://github.com/skccna1998)
+Author
+
+ADITYA MANIVANNAN
+
+AWS Cloud | DevOps Engineer
