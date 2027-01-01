@@ -35,6 +35,10 @@ def models():
 def about():
     return render_template("about.html")
 
+@app.route("/experience")
+def experience():
+    return render_template("experience.html")
+
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
     name = request.form.get("name", "").strip() if request.method == "POST" else ""

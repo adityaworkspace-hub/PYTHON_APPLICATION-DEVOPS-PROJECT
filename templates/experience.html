@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Drive modes{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='experience.css') }}">{% endblock %}
+{% block content %}
+<section class="modes">
+  <input type="radio" name="mode" id="comfort" checked>
+  <input type="radio" name="mode" id="sport">
+  <input type="radio" name="mode" id="plus">
+  <div class="stage" aria-hidden="true"><div class="glow"></div><div class="floor"></div></div>
+  <div class="content">
+    <h1>Set the mood of the drive</h1>
+    <div class="picker">
+      <label for="comfort">Comfort</label>
+      <label for="sport">Sport</label>
+      <label for="plus">Sport Plus</label>
+    </div>
+    <p class="text t1">Soft and quiet, for long motorways and slow city evenings.</p>
+    <p class="text t2">Sharper throttle and firmer steering for a winding road.</p>
+    <p class="text t3">The most eager setting, best kept for a closed track.</p>
+  </div>
+</section>
+{% endblock %}

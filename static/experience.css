@@ -1,0 +1,16 @@
+.modes{--c:#3ea6ff;--t:3s;position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:18vh 5vw 10vh;overflow:hidden}
+.modes:has(#sport:checked){--c:#8a5cff;--t:1.4s}
+.modes:has(#plus:checked){--c:#e4332b;--t:.6s}
+.modes input{position:absolute;opacity:0}
+.stage{position:absolute;inset:0;perspective:500px}
+.glow{position:absolute;left:50%;top:35%;width:80vmax;height:40vmax;translate:-50% -50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.55;transition:background .6s;animation:pulse var(--t) ease-in-out infinite alternate}
+.floor{position:absolute;inset:55% -50% -20%;transform:rotateX(70deg);background:repeating-linear-gradient(0deg,var(--c) 0 3px,transparent 3px 90px),repeating-linear-gradient(90deg,var(--c) 0 2px,transparent 2px 120px);animation:drive var(--t) linear infinite;mask-image:linear-gradient(transparent,#000 60%)}
+.content{position:relative;width:100%}
+.picker{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 1rem}
+.picker label{padding:.7rem 1.6rem;border:1px solid var(--mist);background:rgba(5,8,15,.7);cursor:pointer;transition:.3s}
+#comfort:checked~.content [for=comfort],#sport:checked~.content [for=sport],#plus:checked~.content [for=plus]{background:var(--c);border-color:var(--c)}
+#comfort:focus-visible~.content [for=comfort],#sport:focus-visible~.content [for=sport],#plus:focus-visible~.content [for=plus]{outline:2px solid var(--ice);outline-offset:3px}
+.text{display:none;max-width:34rem}
+#comfort:checked~.content .t1,#sport:checked~.content .t2,#plus:checked~.content .t3{display:block}
+@keyframes drive{to{background-position:0 90px,0 0}}
+@keyframes pulse{to{opacity:.85}}

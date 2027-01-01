@@ -8,7 +8,7 @@ def client():
     return app.test_client()
 
 
-@pytest.mark.parametrize("url", ["/", "/models", "/about", "/contact"])
+@pytest.mark.parametrize("url", ["/", "/models", "/about", "/contact", "/experience"])
 def test_page_loads(client, url):
     assert client.get(url).status_code == 200
 
