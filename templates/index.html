@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  {% if image_for('hero') %}<div class="photo" style="background-image:url('{{ url_for('static', filename=image_for('hero')) }}')"></div>{% endif %}
+  <canvas id="road" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1>Sheer driving pleasure</h1>
+    <p>Night falls, the road opens, and the car answers before you finish asking.</p>
+    <a class="btn" href="/models">Explore the models</a>
+    <button class="btn ghost" id="boost">Hold to accelerate</button>
+  </div>
+</section>
+<section class="split reveal">
+  <h2>Made around the person behind the wheel</h2>
+  <p>A driver-focused cockpit, balanced handling and engines, petrol or electric, that respond with intent.</p>
+</section>
+{% endblock %}

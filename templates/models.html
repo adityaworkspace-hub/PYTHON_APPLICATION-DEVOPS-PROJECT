@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Models{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Choose your drive</h1>
+  <div class="filters">
+    {% for key, label in [('all','All'),('performance','Performance'),('electric','Electric'),('suv','SUV')] %}
+    <button data-filter="{{ key }}" aria-pressed="{{ 'true' if key == 'all' else 'false' }}">{{ label }}</button>
+    {% endfor %}
+  </div>
+</section>
+<section class="showroom">
+  {% for m in models %}
+  <article class="car reveal" data-type="{{ m.type }}" style="--h:{{ m.hue }}{% if image_for(m.slug) %};--img:url('{{ url_for('static', filename=image_for(m.slug)) }}'){% endif %}">
+    <h2>{{ m.name }}</h2>
+    <p>{{ m.line }}</p>
+    <a class="btn ghost" href="/contact?model={{ m.slug }}">Book a test drive</a>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}
